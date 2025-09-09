@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Travel Destination Explorer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #5ee7df, #b490ca);
+      color: white;
+      text-align: center;
+    }
+
+    /* Header */
+    header {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    /* Search box */
+    #searchBox {
+      margin-top: 10px;
+      padding: 10px;
+      width: 60%;
+      max-width: 400px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+
+    /* Destination cards container */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    /* Card design */
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    /* Clickable links */
+    .card a {
+      text-decoration: none;
+      color: white;
+      display: block;
+    }
+
+    .card a:hover {
+      color: #ffeb3b;
+    }
+
+    footer {
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>🌍 Smart Travel Destination Explorer</h1>
+    <input type="text" id="searchBox" placeholder="Search destinations..." />
+  </header>
+
+  <!-- Destination Cards -->
+  <main id="destinationList" class="card-container"></main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Smart Travel Explorer | Designed with ❤️</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Travel Destinations Data with links
+    const destinations = [
+      {
+        name: "Paris, France",
+        image: "https://source.unsplash.com/400x300/?paris,eiffel",
+        link: "https://en.parisinfo.com/"
+      },
+      {
+        name: "Tokyo, Japan",
+        image: "https://source.unsplash.com/400x300/?tokyo,japan",
+        link: "https://www.gotokyo.org/en/"
+      },
+      {
+        name: "Maldives",
+        image: "https://source.unsplash.com/400x300/?maldives,beach",
+        link: "https://visitmaldives.com/"
+      },
+      {
+        name: "New York, USA",
+        image: "https://source.unsplash.com/400x300/?newyork,city",
+        link: "https://www.nycgo.com/"
+      },
+      {
+        name: "Sydney, Australia",
+        image: "https://source.unsplash.com/400x300/?sydney,opera",
+        link: "https://www.sydney.com/"
+      },
+      {
+        name: "Cape Town, South Africa",
+        image: "https://source.unsplash.com/400x300/?capetown,beach",
+        link: "https://www.capetown.travel/"
+      },
+      {
+        name: "Dubai, UAE",
+        image: "https://source.unsplash.com/400x300/?dubai,city",
+        link: "https://www.visitdubai.com/"
+      },
+      {
+        name: "Rome, Italy",
+        image: "https://source.unsplash.com/400x300/?rome,colosseum",
+        link: "https://www.turismoroma.it/en"
+      }
+    ];
+
+    const destinationList = document.getElementById("destinationList");
+    const searchBox = document.getElementById("searchBox");
+
+    // Function to display destinations
+    function displayDestinations(filter = "") {
+      destinationList.innerHTML = "";
+
+      const filtered = destinations.filter((d) =>
+        d.name.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      filtered.forEach((dest) => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+
+        card.innerHTML = `
+          <a href="${dest.link}" target="_blank">
+            <img src="${dest.image}" alt="${dest.name}" />
+            <h3>${dest.name}</h3>
+          </a>
+        `;
+
+        destinationList.appendChild(card);
+      });
+    }
+
+    // Search functionality
+    searchBox.addEventListener("input", (e) => {
+      displayDestinations(e.target.value);
+    });
+
+    // Initial display
+    displayDestinations();
+  </script>
+</body>
+</html>
